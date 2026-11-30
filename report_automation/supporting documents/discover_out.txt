@@ -1,0 +1,138 @@
+
+================================================================
+  BIDS-5840 -- Auto-Discover Dashboard IDs (tab-aware)
+  Superset : https://superset-staging.brightlysoftware.dev
+  .env     : C:\Users\z0053xxb\Desktop\Report_Automation\report_automation_script\BIDS-5840_AssetHierarchy\.env
+================================================================
+
+----------------------------------------------------------------
+  Step 1 -- Superset Login
+----------------------------------------------------------------
+  URL  : https://superset-staging.brightlysoftware.dev/api/v1/security/login
+  User : SVC_SUPERSET_QA
+  [OK]      Login                                           CONNECTED
+  [OK]      CSRF token                                      obtained
+
+----------------------------------------------------------------
+  Step 2 -- Find dashboard by title
+----------------------------------------------------------------
+  Searching for title containing: 'Asset Hierarchy'
+  Total dashboards found: 31
+  [OK]      Dashboard title                                 Asset Hierarchy
+  [OK]      Dashboard ID                                    102
+
+----------------------------------------------------------------
+  Step 3 -- Get dashboard detail + UUID
+----------------------------------------------------------------
+  [OK]      Dashboard UUID (for FastAPI token)              a8215992-3c50-4a1d-ab70-6ced43dd936c
+
+  Tabs found in position_json: ['Asset Hierarchy', 'Trend Analysis']
+    'Asset Hierarchy': 11 chart(s) -> ids: [204, 208, 206, 210, 212, 203, 205, 209, 207, 211, 213]
+    'Trend Analysis': 8 chart(s) -> ids: [195, 196, 197, 200, 201, 202, 198, 199]
+
+----------------------------------------------------------------
+  Step 4 -- Fetch chart detail (viz_type + datasource_id)
+----------------------------------------------------------------
+  Fetching detail for 19 unique chart(s) ...
+
+----------------------------------------------------------------
+  Step 5 -- Full tab-aware chart inventory
+----------------------------------------------------------------
+
+  TAB: 'Asset Hierarchy'  (11 chart(s))
+  ChartID    viz_type                         datasource_id    sliceName
+  --------------------------------------------------------------------------------
+  203        table                            115              Asset Hierarchy
+  204        big_number_total                 115              Downtime
+  205        big_number_total                 116              Downtime
+  206        big_number_total                 115              Labor Cost
+  207        big_number_total                 116              Labor Cost
+  208        big_number_total                 115              Labor Hours
+  209        big_number_total                 116              Labor Hours
+  210        big_number_total                 115              Part Cost
+  211        big_number_total                 116              Parts Cost
+  212        big_number_total                 115              Total Cost
+  213        big_number_total                 116              Total Cost
+
+  TAB: 'Trend Analysis'  (8 chart(s))
+  ChartID    viz_type                         datasource_id    sliceName
+  --------------------------------------------------------------------------------
+  195        handlebars                       115               
+  196        handlebars                       115               
+  197        handlebars                       115               
+  198        handlebars                       115               
+  199        echarts_timeseries_bar           115              Work Orders by Person
+  200        echarts_timeseries_line          115              Cost by Log Entry Date
+  201        echarts_timeseries_line          115              # of Days Between Events
+  202        handlebars                       115               
+
+----------------------------------------------------------------
+  Step 6 -- Select primary charts per tab
+----------------------------------------------------------------
+  [OK]      Asset Hierarchy tab primary chart               id=203  viz=table  ds=115  name='Asset Hierarchy'
+  [OK]      Trend Analysis tab primary chart                id=199  viz=echarts_timeseries_bar  ds=115  name='Work Orders by Person'
+
+----------------------------------------------------------------
+  Summary of values to write
+----------------------------------------------------------------
+  [FOUND  ]  REPORT_DASHBOARD_ID                             102
+  [FOUND  ]  REPORT_CHART_ID                                 203
+  [FOUND  ]  REPORT_DATASOURCE_ID                            115
+  [FOUND  ]  REPORT_FASTAPI_DASHBOARD_ID                     a8215992-3c50-4a1d-ab70-6ced43dd936c
+  [FOUND  ]  REPORT_TRENDS_CHART_ID                          199
+  [FOUND  ]  REPORT_TRENDS_DATASOURCE_ID                     115
+
+----------------------------------------------------------------
+  Step 7 -- Patch .env
+----------------------------------------------------------------
+  [UNCHANGED]  REPORT_DASHBOARD_ID  (already '102')
+  [UPDATED  ]  REPORT_CHART_ID
+               old: '207'
+               new: '203'
+  [UPDATED  ]  REPORT_DATASOURCE_ID
+               old: '116'
+               new: '115'
+  [UPDATED  ]  REPORT_TRENDS_CHART_ID
+               old: ''
+               new: '199'
+  [UPDATED  ]  REPORT_TRENDS_DATASOURCE_ID
+               old: '0'
+               new: '115'
+  [UNCHANGED]  REPORT_FASTAPI_DASHBOARD_ID  (already 'a8215992-3c50-4a1d-ab70-6ced43dd936c')
+
+  .env written -> C:\Users\z0053xxb\Desktop\Report_Automation\report_automation_script\BIDS-5840_AssetHierarchy\.env
+
+----------------------------------------------------------------
+  Full chart reference (paste into ticket / .env comment)
+----------------------------------------------------------------
+  Dashboard ID  : 102
+  Dashboard UUID: a8215992-3c50-4a1d-ab70-6ced43dd936c
+
+  TAB 'Asset Hierarchy'
+    chart_id=203     ds=115   viz=table                             'Asset Hierarchy'
+    chart_id=204     ds=115   viz=big_number_total                  'Downtime'
+    chart_id=205     ds=116   viz=big_number_total                  'Downtime'
+    chart_id=206     ds=115   viz=big_number_total                  'Labor Cost'
+    chart_id=207     ds=116   viz=big_number_total                  'Labor Cost'
+    chart_id=208     ds=115   viz=big_number_total                  'Labor Hours'
+    chart_id=209     ds=116   viz=big_number_total                  'Labor Hours'
+    chart_id=210     ds=115   viz=big_number_total                  'Part Cost'
+    chart_id=211     ds=116   viz=big_number_total                  'Parts Cost'
+    chart_id=212     ds=115   viz=big_number_total                  'Total Cost'
+    chart_id=213     ds=116   viz=big_number_total                  'Total Cost'
+
+  TAB 'Trend Analysis'
+    chart_id=195     ds=115   viz=handlebars                        ' '
+    chart_id=196     ds=115   viz=handlebars                        ' '
+    chart_id=197     ds=115   viz=handlebars                        ' '
+    chart_id=198     ds=115   viz=handlebars                        ' '
+    chart_id=199     ds=115   viz=echarts_timeseries_bar            'Work Orders by Person'
+    chart_id=200     ds=115   viz=echarts_timeseries_line           'Cost by Log Entry Date'
+    chart_id=201     ds=115   viz=echarts_timeseries_line           '# of Days Between Events'
+    chart_id=202     ds=115   viz=handlebars                        ' '
+
+================================================================
+  All values discovered and written to .env successfully.
+  You can now run:  python validate_asset_hierarchy.py
+================================================================
+
