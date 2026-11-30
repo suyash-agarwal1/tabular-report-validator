@@ -1,0 +1,5 @@
+snowflake-connector-python
+requests
+pandas
+openpyxl
+python-dotenv
